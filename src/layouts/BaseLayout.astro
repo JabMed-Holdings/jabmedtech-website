@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { title, description, path } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://jabmedtech.com';
+const canonical = `${site}${path}`;
+const pageTitle = title.includes('JabMed Tech') ? title : `${title} | JabMed Tech`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site}/assets/work/bench.jpg`} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: 'JabMed Tech',
+      url: `${site}/`,
+      image: `${site}/assets/work/bench.jpg`,
+      description,
+      areaServed: ['Jupiter FL', 'Wellington FL', 'Palm Beach County'],
+      parentOrganization: {
+        '@type': 'Organization',
+        name: 'JabMed Holdings LLC',
+        url: 'https://jabmedholdings.com/',
+      },
+      priceRange: '$49.99+',
+      email: 'info@jabmedholdings.com',
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header class="site">
+        <a class="wordmark" href="/">JabMed Tech</a>
+        <nav class="site" aria-label="Primary">
+          <a href="/recovery/" aria-current={path.startsWith('/recovery') ? 'page' : undefined}>Recovery</a>
+          <a href="/board/" aria-current={path.startsWith('/board') ? 'page' : undefined}>Board &amp; BIOS</a>
+          <a href="/how/" aria-current={path.startsWith('/how') ? 'page' : undefined}>How it works</a>
+          <a href="/area/" aria-current={path.startsWith('/area') ? 'page' : undefined}>Service area</a>
+          <a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}>Request a look</a>
+        </nav>
+      </header>
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap row">
+        <p>
+          JabMed Tech is a division of
+          <a href="https://jabmedholdings.com/" rel="noopener">JabMed Holdings LLC</a>
+          (Florida). Jupiter &amp; Wellington. No storefront.
+        </p>
+        <p>
+          <a href="/about/">About</a>
+          · <a href="/shop/">Parts</a>
+          · <a href="/privacy/">Privacy</a>
+          · <a href="/terms/">Terms</a>
+          · <a href="mailto:info@jabmedholdings.com">info@jabmedholdings.com</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

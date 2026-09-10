@@ -1,0 +1,10 @@
+dist/
+deploy-staging/
+site-deploy.zip
+.astro/
+node_modules/
+.env
+.env.*
+.DS_Store
+*.zip
+.last-deploy-zip.txt

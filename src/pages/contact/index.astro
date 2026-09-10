@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Request a look"
+  description="Request a $49.99 data-recovery look in Jupiter or Wellington."
+  path="/contact/"
+>
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">$49.99 look</p>
+      <h1>Request a look</h1>
+      <p class="muted">Jupiter and Wellington. Extra trip quoted if you are farther. Email also works: <a href="mailto:info@jabmedholdings.com">info@jabmedholdings.com</a></p>
+      <form action="https://formsubmit.co/info@jabmedholdings.com" method="POST">
+        <input type="hidden" name="_subject" value="JabMed Tech case request" />
+        <input type="hidden" name="_next" value="https://jabmedtech.com/thanks/" />
+        <input type="hidden" name="_captcha" value="false" />
+        <label for="name">Name</label>
+        <input id="name" name="name" required />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+        <label for="city">City</label>
+        <select id="city" name="city" required>
+          <option value="Jupiter">Jupiter</option>
+          <option value="Wellington">Wellington</option>
+          <option value="Palm Beach County — other">Palm Beach County — other</option>
+          <option value="Farther — quote extra trip">Farther — quote extra trip</option>
+        </select>
+        <label for="device">Device</label>
+        <input id="device" name="device" placeholder="Laptop, SSD, USB, phone board…" required />
+        <label for="goal">What we should try to save</label>
+        <input id="goal" name="goal" placeholder="Photos, everything, one folder…" />
+        <label for="visit">Visit type</label>
+        <select id="visit" name="visit">
+          <option value="On-site look">On-site look</option>
+          <option value="Pickup for the bench">Pickup for the bench</option>
+          <option value="Not sure">Not sure</option>
+        </select>
+        <label for="notes">What happened</label>
+        <textarea id="notes" name="notes" required></textarea>
+        <button class="btn" type="submit">Send request</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
