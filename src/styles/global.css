@@ -230,7 +230,7 @@ section.block {
 footer.site {
   margin-top: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 2rem 0 2.4rem;
+  padding: 1.5rem 0 1.7rem;
   color: var(--muted);
   font-size: 0.92rem;
 }
@@ -239,7 +239,16 @@ footer.site .row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 0.65rem 1rem;
+}
+
+footer.site p {
+  margin: 0;
+}
+
+footer.site .footer-links {
+  margin: 0;
 }
 
 label,

@@ -53,7 +53,7 @@ const pageTitle = title.includes('JabMed Tech') ? title : `${title} | JabMed Tec
         <a class="wordmark" href="/">JabMed Tech</a>
         <nav class="site" aria-label="Primary">
           <a href="/recovery/" aria-current={path.startsWith('/recovery') ? 'page' : undefined}>Recovery</a>
-          <a href="/board/" aria-current={path.startsWith('/board') ? 'page' : undefined}>Board &amp; BIOS</a>
+          <a href="/board/" aria-current={path.startsWith('/board') ? 'page' : undefined}>HDD boards</a>
           <a href="/how/" aria-current={path.startsWith('/how') ? 'page' : undefined}>How it works</a>
           <a href="/area/" aria-current={path.startsWith('/area') ? 'page' : undefined}>Service area</a>
           <a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}>Request a look</a>
@@ -66,17 +66,21 @@ const pageTitle = title.includes('JabMed Tech') ? title : `${title} | JabMed Tec
     <footer class="site">
       <div class="wrap row">
         <p>
-          JabMed Tech is a division of
+          JabMed Tech is a division of{' '}
           <a href="https://jabmedholdings.com/" rel="noopener">JabMed Holdings LLC</a>
-          (Florida). Jupiter &amp; Wellington. No storefront.
+          {' '}(Florida). Jupiter &amp; Wellington. No storefront.
         </p>
-        <p>
+        <nav class="footer-links" aria-label="Footer">
           <a href="/about/">About</a>
-          · <a href="/shop/">Parts</a>
-          · <a href="/privacy/">Privacy</a>
-          · <a href="/terms/">Terms</a>
-          · <a href="mailto:tech@jabmedholdings.com">tech@jabmedholdings.com</a>
-        </p>
+          {' · '}
+          <a href="/shop/">Parts</a>
+          {' · '}
+          <a href="/privacy/">Privacy</a>
+          {' · '}
+          <a href="/terms/">Terms</a>
+          {' · '}
+          <a href="mailto:tech@jabmedholdings.com">tech@jabmedholdings.com</a>
+        </nav>
       </div>
     </footer>
   </body>
